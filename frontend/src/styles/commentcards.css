@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+.container-comments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+    margin: 0 8rem;
+    margin-bottom: 6rem;
+}
+
+
+.card-comments {
+    margin: 10px;
+    padding: 20px;
+    border: 1px solid #0047FF;
+    border-radius: 9px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    transition: all .3s ease-in-out;
+}
+
+.card-comments:hover {
+    background-color: #336AFF;
+    border: 1px solid white;
+}
+
+.card-comments:hover p, 
+.card-comments:hover h4 {
+    color: white;
+}
+
+.name-container {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.name-container img {
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+    margin-right: 10px;
+}
+
+.card-comments h4 {
+    color: black;
+    margin-bottom: 0;
+    transition: all .4s ease-in-out;
+}
+
+.card-comments p {
+    color: black;
+    margin-top: 0;
+    transition: all .4s ease-in-out;
+}
+
+
+@media (max-width: 1024px) {
+    .container-comments {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 768px) {
+    .container-comments {
+        grid-template-columns: repeat(1, 1fr); 
+    }
+
+    .card-comments {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        width: 80%; /* Ajustar ancho */
+    }
+
+    .name-container img {
+        width: 50px;
+        height: 50px; /* Reducir tamaño en móviles */
+    }
+}

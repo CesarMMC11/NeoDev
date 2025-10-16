@@ -1,0 +1,28 @@
+
+.title-customers {
+    color: #336AFF;
+    font-size: 1.7rem;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .title-customers {
+        font-size: 26px;
+        margin-top: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .title-customers {
+        font-size: 22px;
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-customers {
+        font-size: 18px;
+        margin-top: 2rem;
+    }
+}

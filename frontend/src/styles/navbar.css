@@ -1,0 +1,169 @@
+
+
+.nav-bar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    position: relative;
+}
+
+.logo > img{
+    width: 80px;
+    margin-left: 100px;
+    cursor: pointer;
+}
+.text-nav{
+    width: 40%;
+    display: flex;
+    justify-content: space-between;
+}
+.text-nav a{
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    transition: all 0.5s ease;
+    position: relative;
+    padding-bottom: 5px;
+}    
+.text-nav a:hover{
+    color: #064AFF;
+}
+
+.text-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #064AFF;
+    transition: width 0.3s ease;
+    border-radius: 24px;
+}
+
+.text-nav a:hover::after {
+    width: 100%;
+}
+
+.buttom-haz{
+    margin-right: 100px;
+}
+.buttom-haz a{
+    font-weight: 500;
+    background-color: #064AFF;
+    color: #fff;
+    padding: 10px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.5s ease;
+}
+.buttom-haz a:hover{
+    background-color: #042786;
+    color: #fff;
+}
+
+/* Estilos para el menú hamburguesa */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 100;
+    margin-right: 30px;
+    position: relative;
+}
+
+.hamburger-menu span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #064AFF;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Animación del menú hamburguesa cuando está abierto */
+.hamburger-menu.open span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger-menu.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.open span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Estilos para el menú móvil */
+.text-nav.mobile {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: #fff;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 80px;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 90;
+}
+
+.text-nav.mobile.open {
+    right: 0;
+}
+
+.text-nav.mobile .item-text-nav {
+    margin: 15px 0;
+    width: 100%;
+    text-align: center;
+}
+
+.text-nav.mobile a {
+    font-size: 1.2rem;
+    padding: 10px;
+    display: block;
+}
+
+/* Estilo para el botón CTA en móvil */
+.mobile-button {
+    margin-top: 20px;
+}
+
+.mobile-cta {
+    font-weight: 500;
+    background-color: #064AFF;
+    color: #fff !important;
+    padding: 10px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.5s ease;
+    display: inline-block !important;
+}
+
+.mobile-cta:hover {
+    background-color: #042786;
+}
+
+/* Media queries */
+@media (max-width: 776px) {
+    .hamburger-menu {
+        display: flex;
+    }
+    
+    .buttom-haz {
+        display: none;
+    }
+    
+    .logo > img {
+        margin-left: 30px;
+        width: 60px;
+    }
+}
+
