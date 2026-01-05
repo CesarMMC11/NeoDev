@@ -1,196 +1,151 @@
 .cards-container {
   display: flex;
-  flex-direction: row;
-  gap: 20px;
-  padding: 2rem 6rem;
-  justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
+  gap: 2rem;
+  padding: 3rem 4rem;
+  justify-content: center;
+  align-items: stretch;
   opacity: 0;
 }
 
+/* Tarjeta */
 .card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 25px 20px;
-  background: linear-gradient(90deg, #f7f7f7, #ffffff);
-  border-radius: 16px;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.3),
-    0 1px 3px rgba(0, 0, 0, 0.1);
-  min-width: 235px;
-  max-width: 300px;
+  justify-content: flex-start;
+  padding: 2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 224, 255, 0.15);
+  min-width: 250px;
+  max-width: 320px;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  z-index: 0;
+  transition: transform .4s ease, box-shadow .4s ease;
 }
 
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(0, 224, 255, 0.25);
+  border-color: #00e0ff;
+}
 
+/* Glow animado al hover */
 .card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  transition: left 0.5s;
-}
-
-/* Bordes animados con GSAP */
-.animated-borders {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.border-line {
-  position: absolute;
-  background: linear-gradient(90deg, #0086D3, #002D97);
-  box-shadow: 0 0 8px rgba(5, 22, 253, 0.5);
-}
-
-.border-top {
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  transform-origin: left;
-  transform: scaleX(0);
-  border-radius: 16px 16px 0 0;
-}
-
-.border-right {
-  top: 0;
-  right: 0;
-  width: 2px;
-  height: 100%;
-  transform-origin: top;
-  transform: scaleY(0);
-}
-
-.border-bottom {
-  bottom: 0;
-  right: 0;
-  width: 100%;
-  height: 2px;
-  transform-origin: right;
-  transform: scaleX(0);
-  border-radius: 0 0 16px 16px;
-}
-
-.border-left {
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  height: 100%;
-  transform-origin: bottom;
-  transform: scaleY(0);
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0,224,255,0.15), rgba(0,71,255,0.15));
+  opacity: 0;
+  transition: opacity .5s ease;
+  border-radius: inherit;
 }
 
 .card:hover::before {
-  left: 100%;
+  opacity: 1;
 }
 
+/* Icono circular */
 .card-icon {
-  width: 80px;
-  height: 80px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  margin-bottom: 15px;
+  margin-bottom: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  background: linear-gradient(135deg, #0086D3, #002D97);
+  box-shadow: 0 6px 15px rgba(0, 224, 255, 0.25);
+  transition: transform .4s ease;
 }
 
+.card:hover .card-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Icono interno */
 .icon {
   width: 50px;
   height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  padding: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .icon svg {
-  width: 24px;
-  height: 24px;
-  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  color: #fff;
 }
 
-/* Colores específicos para cada icono */
-.icon-software, .icon-mobile, .icon-web, .icon-maintaining, .icon-support {
-  background: linear-gradient(135deg, #0086D3, #002D97);
-}
-
+/* Título */
 .card-title {
-  margin: 0;
+  margin: 0.5rem 0 0;
   text-align: center;
-  color: #6D93C4;
-  font-size: 1.3rem;
-  font-weight: 600;
+  color: #00e0ff;
+  font-size: 1.4rem;
+  font-weight: 700;
   letter-spacing: 0.5px;
+  transition: color .3s ease;
 }
 
-/* Efectos adicionales */
-.card-icon::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle, transparent 60%, rgba(255,255,255,0.1) 100%);
-  top: 0;
-  left: 0;
-  pointer-events: none;
+.card:hover .card-title {
+  color: #33aaff;
 }
 
-/* Responsive */
+/* Animación de pulso */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,224,255,0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(0,224,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,224,255,0); }
+}
+
+.card:hover .card-icon {
+  animation: pulse 1.5s infinite;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .cards-container {
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+}
+
 @media (max-width: 768px) {
   .cards-container {
     flex-direction: column;
-    gap: 15px;
+    align-items: center;
   }
   
   .card {
-    min-width: 300px;
+    width: 90%;
     max-width: 350px;
   }
-
 }
 
-@media (max-width: 360px) {
-
-    .cards-container {
-    flex-direction: column;
-    gap: 18px;
-    padding: 0rem;
-
+@media (max-width: 480px) {
+  .cards-container {
+    padding: 1rem;
+    gap: 1rem;
   }
+  
   .card {
-    min-width: 100px;
-    max-width: 150px;
+    width: 100%;
+    padding: 1.5rem;
   }
-}
 
-/* Animación de pulso para los iconos */
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(5, 22, 253, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(5, 22, 253, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(5, 22, 253, 0); }
-}
+  .card-icon {
+    width: 70px;
+    height: 70px;
+  }
 
-.card:hover .icon {
-  animation: pulse 1.5s infinite;
+  .card-title {
+    font-size: 1.1rem;
+  }
 }

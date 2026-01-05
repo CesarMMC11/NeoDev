@@ -12,9 +12,9 @@ const NeoDev = () => {
         <>
             <div className="home">
                 <Header/>
+                <Servicios/>
                 <TeamTitle />
                 <Cards/>
-                <Servicios/>
                 <Comments/>
                 <CommentCards />
                 <Footer/>

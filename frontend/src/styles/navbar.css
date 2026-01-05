@@ -4,9 +4,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 1rem;
+    margin-top: 0;
     position: relative;
     margin-bottom: 2rem;
+    box-shadow: 0 8px 20px rgba(241, 240, 240, 0.308);
+
 }
 
 .logo > img{
@@ -21,7 +23,7 @@
 }
 .text-nav a{
     text-decoration: none;
-    color: #000;
+    color: white;
     font-weight: 500;
     transition: all 0.5s ease;
     position: relative;

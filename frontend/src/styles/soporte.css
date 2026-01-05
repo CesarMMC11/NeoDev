@@ -24,15 +24,16 @@
 }
 
 html {
-  font-family: "Montserrat", sans-serif
+  font-family: "Montserrat", sans-serif;
+  color: white;
 }
 
 .service-section {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  padding: 0rem 4rem 0 4rem
+  justify-content: space-around;
+  padding: 0rem 4rem 0 4rem;
 }
 
 .service-header {
@@ -43,11 +44,14 @@ html {
   padding: 2rem 2rem;
   text-align: center;
   gap: 2rem;
+  text-transform: uppercase;
+  margin-top: 19rem;
+
 }
 
 .service-header h1 {
-    color: #336aff;
-    font-size: 2.4rem;
+    color: white;
+    font-size: 2.5rem;
     margin: 0 9rem;
 }
 
@@ -64,6 +68,10 @@ html {
 
 .service-subheader h1 {
   font-size: 2.5rem;
+}
+
+.service-subheader p {
+  font-size: 17px;
 }
 
 .service-subheader-img {
@@ -188,6 +196,7 @@ html {
   gap: 1rem;
   align-items: center;
   padding: 1rem 0rem;
+  color: black;
 
 }
 

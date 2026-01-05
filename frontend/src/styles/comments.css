@@ -1,9 +1,11 @@
 
 .title-customers {
-    color: #336AFF;
+    color: white;
     font-size: 1.7rem;
     text-align: center;
-    margin-top: 2rem;
+    margin-top: 8rem;
+    text-transform: uppercase;
+
 }
 
 @media (max-width: 1024px) {

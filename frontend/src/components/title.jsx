@@ -25,7 +25,7 @@ const TeamTitle = () => {
     return (
         <div className="section-titles">
             <div className="title-developer">
-                <h2>¡Conoce a nuestro Equipo de Desarrolladores!</h2>
+                <h2>¡Conoce a nuestro Equipo!</h2>
             </div>
 
             <div className="title-developer-2">
