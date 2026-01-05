@@ -210,7 +210,7 @@ return (
             </div>
             <div className="contact-item">
                 <span className="contact-icon">📱</span>
-                <span>+58 412-9639703</span>
+                <span>+58 424-2853055</span>
             </div>
             <div className="contact-item">
                 <span className="contact-icon">📍</span>

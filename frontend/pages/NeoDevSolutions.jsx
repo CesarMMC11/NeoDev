@@ -10,7 +10,7 @@ import Comments from '../src/components/comentarios'
 const NeoDev = () => {
     return (
         <>
-            <div className="cesar">
+            <div className="home">
                 <Header/>
                 <TeamTitle />
                 <Cards/>
