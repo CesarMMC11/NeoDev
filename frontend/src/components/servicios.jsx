@@ -369,7 +369,7 @@ const Servicios = () => {
     return (
         <div className="App">
             <div ref={headerRef} className="service-header">
-                <h1>¿Un proyecto en mente? ¿Un app para tu empresa? ¡Lo hacemos realidad!</h1>
+                <h1>¿Un proyecto en mente? ¿Un app para tu empresa? <br /> ¡Lo hacemos realidad!</h1>
                 <h3>Nuestros productos son estables, fluidos y seguros. Tu imaginación es el límite.</h3>
             </div>
             <main ref={mainRef} className="service-main">
